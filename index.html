@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Kanigiri Devika — Portfolio</title>
+  <title>Pitla Kavya — Portfolio</title>
   <style>
-    :root{
-      --bg:#07070b;
-      --muted:#9aa4b2;
-      --accent1:#6b6ef2;
-      --accent2:#5ce1e6;
-      --radius:14px;
-      --max-width:1100px;
-    }
+:root{
+  --bg:#001D39;        /* main background */
+  --accent1:#0A4174;   /* navbar / darker cards */
+  --accent2:#49769F;   /* primary cards */
+  --muted:#BDD8E9;     /* text color */
+  --card:#4E8EA2;      /* card background */
+  --light:#7BBDE8;
+
+  --radius:14px;
+  --max-width:1100px;
+}
     *{box-sizing:border-box}
     body{
       margin:0;
@@ -42,26 +45,48 @@
     .intro h1{margin:0 0 8px;font-size:32px}
     .intro p{color:var(--muted)}
     .cta-row{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .contact-icons a:hover{
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  color:#031024;
+}
+
+/* PASTE THIS HERE */
+.contact-btn{
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color:white;
+  padding:10px 18px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s ease;
+}
+
+.contact-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 15px rgba(92,225,230,0.6);
+}
+
 
     /* Glowing Buttons */
-    .btn{
-      background:linear-gradient(90deg,var(--accent1),var(--accent2));
-      color:#031024;
-      padding:10px 14px;
-      border-radius:10px;
-      font-weight:600;
-      text-decoration:none;
-      transition:0.3s ease;
-      box-shadow:0 0 0 rgba(92,225,230,0);
-    }
-    .btn:hover{
-      transform:scale(1.05);
-      box-shadow:0 0 15px rgba(92,225,230,0.6);
-    }
+.btn{
+  background: linear-gradient(135deg, #4E8EA2, #7BBDE8);  /* Change this */
+  color: white;   /* Text color */
+  padding: 14px 28px;
+  border-radius: 40px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s ease;
+}
+
+.btn:hover{
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #7BBDE8, #BDD8E9);  /* Hover color */
+}
     .btn.secondary{
       background:transparent;
       color:var(--muted);
-      border:1px solid rgba(255,255,255,0.1);
+      border:1px solid rgba(141, 85, 85, 0.1);
       box-shadow:none;
     }
     .btn.secondary:hover{
@@ -73,9 +98,25 @@
 
     /* Profile Card */
     .profile-card{position:relative;background:rgba(255,255,255,0.04);border-radius:20px;padding:30px;text-align:center;box-shadow:0 0 25px rgba(107,110,242,0.15)}
-    .profile-pic{position:relative;width:220px;height:220px;margin:0 auto;border-radius:50%;overflow:hidden;padding:6px;background:linear-gradient(135deg,var(--accent1),var(--accent2))}
-    .profile-pic img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid #07070b}
-    .info-badge{position:absolute;background:rgba(255,255,255,0.07);color:#fff;border-radius:20px;padding:6px 10px;font-size:13px;backdrop-filter:blur(4px)}
+.profile-pic{
+  position:relative;
+  width:220px;
+  height:220px;
+  margin:0 auto;
+  border-radius:50%;
+  overflow:hidden;
+  padding:6px;
+  background:linear-gradient(135deg,var(--accent1),var(--accent2))
+}
+
+.profile-pic img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position: center 20%;   /* 👈 Adjust this */
+  border-radius:50%;
+  border:6px solid #07070b;
+}    .info-badge{position:absolute;background:rgba(255,255,255,0.07);color:#fff;border-radius:20px;padding:6px 10px;font-size:13px;backdrop-filter:blur(4px)}
     .info-badge.left{left:12px;top:58%}
     .info-badge.right{right:12px;top:58%}
     .profile-card h3{margin-top:14px;font-size:20px}
@@ -118,7 +159,7 @@
     /* Certifications */
     .cert-list{display:flex;flex-direction:column;gap:10px}
     .cert-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
-    .view-btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#031024;padding:6px 10px;border-radius:8px;text-decoration:none;font-weight:600;transition:.3s}
+    .view-btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#5f7ba5;padding:6px 10px;border-radius:8px;text-decoration:none;font-weight:600;transition:.3s}
     .view-btn:hover{opacity:0.95;transform:scale(1.03);box-shadow:0 0 12px rgba(92,225,230,0.6)}
 
     /* Contact */
@@ -139,9 +180,9 @@
   <div class="container">
     <header>
       <div class="brand">
-        <div class="dot">KD</div>
+        <div class="dot">PK</div>
         <div>
-          <div style="font-weight:700">Kanigiri Devika</div>
+          <div style="font-weight:700">Pitla Kavya</div>
           <div style="font-size:12px;color:var(--muted)">Software Developer • AI/ML Enthusiast</div>
         </div>
       </div>
@@ -161,27 +202,28 @@
       <!-- HERO -->
       <section class="hero reveal" id="home">
         <div class="intro">
-          <h1>Hi — I’m <span style="color:var(--accent2)">Kanigiri Devika</span></h1>
-          <p>Passionate Software Developer skilled in <strong>Java, Python, React</strong> and <strong>AI/ML</strong>. I build full-stack apps and intelligent systems that solve real problems.</p>
+          <h1>Hi — I’m <span style="color:var(--accent2)">Pitla Kavya</span></h1>
+          <p>Passionate Software Developer skilled in <strong>Java, Python, React</strong> and <strong>AI/ML</strong>. I build Machine Learning Projects and intelligent systems that solve real problems.</p>
           <p style="color:var(--accent2);font-weight:600;margin-top:8px;">🚀 Actively seeking Internship & Full-Time opportunities.</p>
           <div class="cta-row">
-            <a class="btn" href="#projects">View Projects ▸</a>
-            <a class="btn secondary" href="resume.pdf" target="_blank">📄 View / Download Resume</a>
+            <a class="contact-btn" href="#projects">View Projects ▸</a>
+            <a class="btn secondary" href="Kavya_resume.pdf" target="_blank">📄 View / Download Resume</a>
           </div>
         </div>
 
         <aside class="profile-card">
           <div class="profile-pic">
-            <img src="profile.jpg" alt="Kanigiri Devika">
+            <img src="kavya_profile.jpg" alt="Pitla Kavya">
           </div>
           <div class="info-badge left">AI/ML Enthusiast</div>
           <div class="info-badge right"><p class="role">CSE Student</p></div>
-          <h3>Kanigiri Devika</h3>
+          <h3>Pitla Kavya</h3>
           <p class="muted">B.Tech CSE (AIML) • AI Enthusiast</p>
           <div class="socials">
-            <a href="https://www.linkedin.com/in/devika-kanigiri-210343346" target="_blank">LinkedIn</a> ·
-            <a href="https://github.com/Devika9511" target="_blank">GitHub</a> ·
-            <a href="https://leetcode.com/u/Devikakanigiri/" target="_blank">LeetCode</a>
+            <a href="https://www.linkedin.com/in/kavya-pitla-091605299/" target="_blank">LinkedIn</a> ·
+            <a href="https://github.com/KavyaPitla-123" target="_blank">GitHub</a> ·
+            <a href="https://leetcode.com/u/pitlakavya1729/" target="_blank">LeetCode</a> ·
+            <a href="https://www.geeksforgeeks.org/profile/23wh5atjoa" target="_blank">geeksforgeeks</a> . 
           </div>
         </aside>
       </section>
@@ -190,7 +232,8 @@
       <section id="about" class="reveal">
         <div class="section-header"><h2>About</h2><div class="line"></div></div>
         <div class="card">
-          <p>I'm a <strong>B.Tech CSE (AIML)</strong> student with hands-on experience building full-stack web applications, mobile apps, and AI/ML models. I enjoy turning ideas into production-ready systems and learning new tech stacks along the way.</p>
+          <p>I'm a <strong>B.Tech CSE (AIML) Student,</strong> I’m a curious and driven student who loves building things that actually work in the real world. From developing full-stack web applications to experimenting with Machine Learning and AI models, I enjoy the complete journey — from idea to implementation.
+What excites me most is solving real problems, writing clean and efficient code, and continuously improving my skills by exploring new technologies. I believe learning never stops, especially in tech, and I’m always ready to challenge myself with something new.</p>
           <p class="muted">I focus on software engineering, machine learning, and designing efficient, scalable systems.</p>
         </div>
       </section>
@@ -199,9 +242,9 @@
       <section id="education" class="reveal">
         <div class="section-header"><h2>Education</h2><div class="line"></div></div>
         <div class="card">
-          <div><strong>BVRIT Hyderabad College of Engineering for Women</strong><br>B.Tech — CSE (AIML) | 2022–2026 | CGPA: 8.35</div>
-          <div><strong>Jawahar Navodaya Vidyalaya</strong><br>Intermediate | GPA: 7.3</div>
-          <div><strong>St. Claret High School</strong><br>SSC | GPA: 10</div>
+          <div><strong>BVRIT Hyderabad College of Engineering for Women</strong><br>B.Tech — CSE (AIML) | 2023–2026 | CGPA: 8.02</div>
+          <div><strong>Sanjay Gandhi Memorial Govt Polytechnic</strong><br>Diploma |2020-2023 | cgpa:9.12</div>
+          <div><strong>Vignan High School</strong><br>SSC | 2019 -2020 |GPA: 10</div>
         </div>
       </section>
 
@@ -211,43 +254,40 @@
   <div class="section-header"><h2>Projects</h2><div class="line"></div></div>
   <div class="projects-grid">
 
+
     <div class="project-card">
-      <div class="project-meta"><div>EcoPlastix</div><div class="year muted">2025</div></div>
-      <h3>EcoPlastix — Plastic Waste Exchange</h3>
-      <p class="muted">A MERN platform for plastic waste trading — users upload plastic data, companies bid to collect, and rewards are distributed for verified pickups.</p>
-      <p class="tech-list">Tech: MongoDB · Express · React · Node.js</p>
-      <a class="view-btn" href="https://github.com/Devika9511/EcoPlastix" target="_blank">GitHub</a>
+      <div class="project-meta"><div>Women Safe Zone Detection and Route Guidance Using Machine Learning</div><div class="year muted">2025</div></div>
+      <h3>Women Safety system</h3>
+      <p class="muted">Built an ML-based system to assess urban area safety and recommend safer travel routes by integrating crime data,
+police infrastructure, area images, and social sentiment analysis. Implemented data preprocessing, model training,
+and map-based visualization.
+</p>
+      <p class="tech-list">Tech: Python · OpenCV · Machine Learning · Folium. Frontend Tech: · HTML · CSS </p>
+      <a class="view-btn" href="https://github.com/KavyaPitla-123/Women-Safe-Zone-Detection-and-Route-Guidance-Using-ML" target="_blank">GitHub</a>
     </div>
 
     <div class="project-card">
-      <div class="project-meta"><div>AI Data Scientist Agent</div><div class="year muted">2025</div></div>
-      <h3>AI Data Scientist Agent</h3>
-      <p class="muted">Streamlit AI Tool that automates dataset import, EDA, AutoML model training, and performance comparison — all in one place.</p>
-      <p class="tech-list">Tech: Python · Streamlit · AutoML · ML Models</p>
-      <a class="view-btn" href="https://github.com/Devika9511/AI-Data-Scientist-Agent" target="_blank">GitHub</a>
+      <div class="project-meta"><div>Indian Sign Language to Text Traslator</div><div class="year muted">2025</div></div>
+      <h3>ISL to Text Translator</h3>
+      <p class="muted">Developed a real-time ISL-to-text translation system using webcam input to assist hearing-impaired users. Optimized hand landmark extraction.
+</p>
+      <p class="tech-list">Tech: Python · MediaPipe · TensorFlow · OpenCV · CNN   </p>
+      <a class="view-btn" href="https://github.com/KavyaPitla-123/ISL-to-Text-Traslator" target="_blank">GitHub</a>
     </div>
 
     <div class="project-card">
-      <div class="project-meta"><div>WordGrid Game</div><div class="year muted">2024</div></div>
-      <h3>Word Puzzle Grid Game</h3>
-      <p class="muted">A fun interactive grid-based word search game improving vocabulary and pattern recognition. Built with Tkinter GUI.</p>
-      <p class="tech-list">Tech: Python · Tkinter</p>
-      <a class="view-btn" href="https://github.com/Devika9511/WordGrid-Game" target="_blank">GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-meta"><div>FoodBridge</div><div class="year muted">2024</div></div>
-      <h3>FoodBridge — Donation App</h3>
-      <p class="muted">A mobile app connecting food donors and charities to reduce food waste using Firebase backend.</p>
-      <p class="tech-list">Tech: Kotlin · Android Studio · Firebase</p>
-      <a class="view-btn" href="https://github.com/Devika9511/FOODBRIDGE" target="_blank">GitHub</a>
+      <div class="project-meta"><div>Prediction of Endangered Species Using Machine Learning </div><div class="year muted">2024</div></div>
+      <h3>Predicting Endangered Species</h3>
+      <p class="muted">Designed a prediction model to estimate extinction risk of species using ecological data scraped from websites and trained ML models on cloud infrastructure.</p>
+      <p class="tech-list">Tech: Python · Selenium · Machine Learning ·Microsoft Azure </p>
+      <a class="view-btn" href="https://github.com/KavyaPitla-123/Category_Status_endangered_Species" target="_blank">GitHub</a>
     </div>
     <div class="project-card">
-      <div class="project-meta"><div>Hotel Management System</div><div class="year muted">2024</div></div>
-      <h3>Hotel Management System</h3>
-      <p class="muted">A software system handling hotel room booking, staff management, billing & guest records. Focus on operational automation.</p>
-      <p class="tech-list">Tech: Java · Java Swing · OOP</p>
-      <a class="view-btn" href="https://github.com/Devika9511/Hotel-Management" target="_blank">GitHub</a>
+      <div class="project-meta"><div>Diabetes Risk Prediction System</div><div class="year muted">2023</div></div>
+      <h3>Diabetes Prediction System</h3>
+      <p class="muted">Built a machine learning model to predict diabetes using clinical dataset features. Applied data cleaning, feature engineering, and model optimization techniques to improve accuracy. Evaluated performance using accuracy score, confusion matrix, and ROC curve.</p>
+      <p class="tech-list">Tech: Python · Scikit-learn · Pandas · NumPy ·Matplotlib </p>
+      <a class="view-btn" href="https://github.com/KavyaPitla-123/Diabetes-Prediction" target="_blank">GitHub</a>
     </div>
 
   </div>
@@ -259,10 +299,9 @@
         <div class="section-header"><h2>Technologies & Skills</h2><div class="line"></div></div>
         <div class="card">
           <div class="skills-grid">
-            <div class="skill">Java</div><div class="skill">Python</div><div class="skill">C</div>
-            <div class="skill">HTML</div><div class="skill">CSS</div><div class="skill">JavaScript</div>
-            <div class="skill">React</div><div class="skill">Node.js</div><div class="skill">MongoDB</div>
-            <div class="skill">Kotlin</div><div class="skill">Firebase</div><div class="skill">Scikit-learn</div>
+            <div class="skill">Java</div><div class="skill">Python</div><div class="skill">SQL</div>
+            <div class="skill">HTML</div><div class="skill">CSS</div>
+            <div class="skill">Scikit-learn</div><div class="skill">Selenium</div><div class="skill">Microsoft azure</div>
             <div class="skill">Pandas</div><div class="skill">NLTK/Spacy</div><div class="skill">Data Structures</div>
             <div class="skill">OOP</div><div class="skill">Git & GitHub</div><div class="skill">Linux</div>
           </div>
@@ -274,11 +313,12 @@
     <div class="experience-list">
         <div class="experience-item">
             <h3>AI Developer Intern – Swecha</h3>
-            <p><strong>Summer of AI 2025 (IIIT Hyderabad Collaboration)</strong></p>
-            <p><em>May 2025 – Jun 2025</em></p>
+            <p><strong>Summer of AI 2024 (IIIT Hyderabad Collaboration)</strong></p>
+            <p><em>May 2024 – Jun 2024</em></p>
             <ul>
-                <li>Worked on AI/ML projects using Python.</li>
-                <li>Performed data preprocessing and model fine-tuning.</li>
+                <li>Contributed to Telugu AI for regional language NLP model development.</li>
+                <li>Worked on data preprocessing, fine-tuning, and testing using Python.</li>
+                <li>Collaborated with mentors to enhance model accuracy and usability.</li>
             </ul>
         </div>
     </div>
@@ -289,7 +329,7 @@
       <section id="achievements" class="reveal">
         <div class="section-header"><h2>Achievements</h2><div class="line"></div></div>
         <div class="card">
-          <ul><li><strong>50 Days Consistency Badge</strong> — Earned twice on LeetCode</li></ul>
+          <ul><li><strong>100 Days Consistency Badge</strong> — Earned on LeetCode</li></ul>
         </div>
       </section>
 
@@ -298,8 +338,8 @@
         <div class="section-header"><h2>Training</h2><div class="line"></div></div>
         <div class="card">
           <ul>
-            <li><strong>Data Structures & Algorithms (DSA)</strong> — Structured training at <strong>Being Zero</strong></li>
-            <li><strong>Mobile Application Development</strong> — Hands-on training at <strong>BVRIT Hyderabad</strong> (Android & Kotlin)</li>
+            <li><strong>Data Structures & Algorithms (DSA)</strong> — Structured training at <strong>Algorithmica</strong></li>
+            <li><strong>MLOPS</strong> — Hands-on training at <strong>BVRIT Hyderabad</strong> learnt Selenium,Microsoft Azure Pipelines </li>
           </ul>
         </div>
       </section>
@@ -308,14 +348,16 @@
       <section id="certifications" class="reveal">
         <div class="section-header"><h2>Certifications</h2><div class="line"></div></div>
         <div class="card cert-list">
-          <div class="cert-item"><span>Cybersecurity Fundamentals — IBM</span><a class="view-btn" href="https://drive.google.com/file/d/1OyZW6uBwyyrCYqi0Q5RrsO9DT04JcN4g/view?usp=sharing" target="_blank">View</a></div>
-          <div class="cert-item"><span>Mobile Application Development — Google/College</span><a class="view-btn" href="https://drive.google.com/file/d/17h15jPHwlY3ddXDYhvOGI2VUH9Vyi8cE/view?usp=sharing" target="_blank">View</a></div>
-          <div class="cert-item"><span>Generative AI Virtual Internship — EduSkills</span><a class="view-btn" href="https://drive.google.com/file/d/1kq0NLPU9XDWqL7fiXU7kUvSztL4WsVlu/view?usp=sharing" target="_blank">View</a></div>
-          <div class="cert-item"><span>iAspire Gold Level — Accenture Go for Gold</span><a class="view-btn" href="https://drive.google.com/file/d/1b9a1IrfAgWogJy5c6sepTNAVMStCkPRr/view?usp=sharing" target="_blank">View</a></div>
-          <div class="cert-item"><span>SQL Intermediate — HackerRank</span><a class="view-btn" href="https://drive.google.com/file/d/1-M3zMkCsWSAhzQXnACoSSBkIWTSkOaeQ/view?usp=sharing" target="_blank">View</a></div>
-          <div class="cert-item"><span>Business And Data Analytics - YBI Foundation.</span><a class="view-btn" href="https://drive.google.com/file/d/12qIjmCxR8Dl-cKB17pKeO_GW58HqlESY/view?usp=sharing" target="_blank">View</a></div>
-          <div class="cert-item"><span>Certificate of Participation - Viswam.AI </span><a class="view-btn" href="https://drive.google.com/file/d/1Y68lo6dB7NoVRUs9kvGN4QDGqPtQIvkr/view?usp=sharing">View</a></div>
-          
+          <div class="cert-item"><span>Java DSA – Udemy</span><a class="view-btn" href="https://drive.google.com/file/d/1kBn2tq6csMPXJ2O7ef_RsWSGh1WxRaLc/view?usp=drive_link" target="_blank">View</a></div>
+          <div class="cert-item"><span>iAspire Gold Level — Accenture Go for Gold</span><a class="view-btn" href="https://drive.google.com/file/d/1Yok8GsetQZ0ZqCM77nn-n4afa3ENuB37/view?usp=drive_link" target="_blank">View</a></div>
+          <div class="cert-item"><span>SQL Basic — HackerRank</span><a class="view-btn" href="https://drive.google.com/file/d/1Di4hfsAA_RpLxSWq9sxajg2-2FVKlRVh/view?usp=drive_link" target="_blank">View</a></div>
+          <div class="cert-item"><span>SQL Intermediate — HackerRank</span><a class="view-btn" href="https://drive.google.com/file/d/10whrhfHy4eNKGmIvzyr--Uj1RolC99nz/view?usp=drive_link" target="_blank">View</a></div>
+          <div class="cert-item"><span>Flipkart Runway Season 4</span><a class="view-btn" href="https://drive.google.com/file/d/1l9OeJvTdPpw4CzVlOf-JmyGVsM9DrAjN/view?usp=drive_link" target="_blank">View</a></div>
+          <div class="cert-item"><span>Data Mining using ML-Knowledge Discovery Solutions</span><a class="view-btn" href="https://drive.google.com/file/d/1eFWkB24ClAxZp4SkGMJU_euFle47R084/view?usp=drive_link" target="_blank">View</a></div>
+          <div class="cert-item"><span>Swecha Internship Certificate</span><a class="view-btn" href="https://drive.google.com/file/d/1835uqMlIMw5pFaMrhbN2z4xZgdNMOWrb/view?usp=drive_link" target="_blank">View</a></div>
+          <div class="cert-item"><span>Volunteer at Maker Faire Hyderabad (T Works|T HUB)</span><a class="view-btn" href="https://drive.google.com/file/d/1d6IjUNeKTl7yPR6lGUWvmlqWxt7qSv4k/view?usp=drive_link" target="_blank">View</a></div>
+          <div class="cert-item"><span>Tata Cruible by UNSTOP</span><a class="view-btn" href="https://drive.google.com/file/d/1BrZxLLYECzWzVndH8vBUdgqctGkJoFYz/view?usp=drive_link" target="_blank">View</a></div>
+          <div class="cert-item"><span> AICTE MLOPS Training Certificate</span><a class="view-btn" href="https://drive.google.com/file/d/1BrZxLLYECzWzVndH8vBUdgqctGkJoFYz/view?usp=drive_link" target="_blank">View</a></div>
         </div>
       </section>
 
@@ -325,19 +367,18 @@
         <div class="card">
           <div class="contact-grid">
             <div class="contact-card contact-info">
-              <p><strong>Email:</strong> devikakanigiri28@gmail.com</p>
+              <p><strong>Email:</strong> pitlakavya1729@gmail.com</p>
               <p class="muted">Open to internships and full-time roles — available for remote or relocation.</p>
             </div>
             <div class="contact-card">
-              <a class="contact-icons" href="https://www.linkedin.com/in/devika-kanigiri-210343346" target="_blank">LinkedIn</a>
-              <a class="contact-icons" href="https://github.com/Devika9511" target="_blank">GitHub</a>
-              <a class="contact-icons" href="https://leetcode.com/u/Devikakanigiri/" target="_blank">LeetCode</a>
+              <a class="contact-btn" href="https://www.linkedin.com/in/kavya-pitla-091605299" target="_blank">LinkedIn</a>
+              <a class="contact-btn" href="https://github.com/Kavyapitla-99" target="_blank">GitHub</a> 
             </div>
           </div>
         </div>
       </section>
 
-      <footer>© <span id="year"></span> Kanigiri Devika — Built with ♥︎</footer>
+      <footer>© <span id="year"></span> Pitla Kavya — Made with ♥︎</footer>
     </main>
   </div>
 
