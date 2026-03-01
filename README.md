@@ -1,4 +1,4 @@
-# 🌐 Kanigiri Devika — Portfolio Website
+# 🌐 Pitla Kavya — Portfolio Website
 
 Welcome to my personal **Portfolio Website**, built using **HTML, CSS, and JavaScript**.  
 It showcases my skills, projects, achievements, and certifications — all in a sleek, modern design.  
@@ -7,7 +7,7 @@ It showcases my skills, projects, achievements, and certifications — all in a 
 
 ## 🧠 About
 
-Hi, I’m **Kanigiri Devika**, a passionate **Software Developer and AI/ML Enthusiast**.  
+Hi, I’m **Pitla Kavya**, a passionate **Software Developer and AI/ML Enthusiast**.  
 I enjoy building intelligent and impactful software systems that make real-world difference.  
 This portfolio highlights my journey, education, and the projects I’ve worked on.
 
